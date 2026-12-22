@@ -27,7 +27,7 @@ CI と同じ一括チェックは次のコマンドです。
 bun run ci
 ```
 
-`types:check` は TypeScript 7 の正式な型チェックです。Fumadocs / Next.js の MDX生成処理が TypeScript のプログラムAPIを利用するため、`types:check:compat` では隔離した TypeScript 6 互換チェックも実行します。型制約を回避するための `any` や型チェックの無効化は行いません。
+`types:check` と `next build` は TypeScript 7 の `tsc` を使用します。Bun 1.3.14 では `node_modules/.bin/tsc` が TypeScript 6 を指す場合があるため、`types:check` は TypeScript 7 の実行ファイルを直接指定しています。`types:check:compat` では `@typescript/typescript6` の `tsc6` で TypeScript 6 との互換性も確認します。型制約を回避するための `any` や型チェックの無効化は行いません。
 
 Type gate は Next.js が残す production / development route declaration の衝突を避けるため、`.next/types` と `.next/dev/types` だけを再生成します。`bun run dev`、`bun run start`、`bun run build` と型チェックまたは `bun run ci` を同時実行しないでください。
 
@@ -64,6 +64,5 @@ PNGは `cwebp`、HEICは `heif-convert` と `cwebp` をcommand argument arrayで
 
 ## Upstream compatibility
 
-- TypeScript 7を正式なcheckerとし、MDX生成用のTypeScript 6 runtimeだけを分離しています。
-- `@typescript/typescript6`、`fumadocs-core`、`fumadocs-mdx` のpatchは、strict modeおよびTypeScript 7で上流型宣言を安全に利用するために必要です。依存更新時はpatchの必要性を再確認してください。
+- `fumadocs-mdx` の型宣言は未使用のオプション依存 `@fumadocs/satteri/preset` を参照します。パッチでこの参照を外し、Sätteri の設定型を `never` にしています。MDX の更新時や Sätteri の導入時はパッチの必要性を再確認してください。
 - `postcss.config.mjs` はTailwind CSS / Next.jsの設定読込に必要な上流互換のため、TypeScript-only方針の設定ファイル例外です。

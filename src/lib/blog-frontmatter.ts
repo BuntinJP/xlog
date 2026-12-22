@@ -6,6 +6,7 @@ const termsSchema = z.array(z.string().trim().min(1)).default([]);
 
 export const blogFrontmatterSchema = pageSchema
   .extend({
+    title: z.string(),
     description: z.string().trim().min(1),
     publishedAt: isoDateSchema,
     updatedAt: isoDateSchema.optional(),
