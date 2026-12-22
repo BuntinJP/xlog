@@ -12,14 +12,12 @@ const monthLabel = (key: string): string => {
 };
 
 export const PostList = ({ posts }: { posts: readonly BlogPost[] }) => {
-  let previousMonth = '';
-
   return (
     <div className="flex flex-col gap-1">
-      {posts.map((post) => {
+      {posts.map((post, index) => {
         const currentMonth = monthKey(post);
-        const showMonth = currentMonth !== previousMonth;
-        previousMonth = currentMonth;
+        const previousPost = posts[index - 1];
+        const showMonth = previousPost === undefined || currentMonth !== monthKey(previousPost);
 
         return (
           <div className="flex flex-col gap-1" key={post.url}>

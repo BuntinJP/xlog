@@ -1,0 +1,14 @@
+diff --git a/dist/core-Cm36WOux.d.ts b/dist/core-Cm36WOux.d.ts
+index 0bd545124f135177518127a600a5118d4ab45268..b2f954e035471ef5ce02735ffb3567aafaeaf01a 100644
+--- a/dist/core-Cm36WOux.d.ts
++++ b/dist/core-Cm36WOux.d.ts
+@@ -3,7 +3,8 @@ import { ProcessorOptions } from "@mdx-js/mdx";
+ import { Pluggable } from "unified";
+ import * as Plugins from "fumadocs-core/mdx-plugins";
+ import { LLMsOptions } from "fumadocs-core/mdx-plugins";
+-import { SatteriPresetOptions, SatteriPresetOptions as SatteriPresetOptions$1 } from "@fumadocs/satteri/preset";
++type SatteriPresetOptions = never;
++type SatteriPresetOptions$1 = SatteriPresetOptions;
+ import "mdast";
+ import { StandardJSONSchemaV1, StandardSchemaV1 } from "@standard-schema/spec";
+ import { MetaData, PageData, Params, StaticSource } from "fumadocs-core/source";

@@ -5,6 +5,7 @@ import { blogFrontmatterSchema, parseBlogFrontmatter } from './blog-frontmatter'
 const blogCollection = defineCollections({
   type: 'doc',
   dir: 'content/blog',
+  async: false,
   schema: blogFrontmatterSchema,
   postprocess: {
     includeProcessedMarkdown: true,
